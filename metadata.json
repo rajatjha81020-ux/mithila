@@ -1,0 +1,6 @@
+{
+  "name": "Mithilanetwork",
+  "description": "Mithila & Bihar education portal for admissions, examinations, results, universities, scholarships, and student RTI tools.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

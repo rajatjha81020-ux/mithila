@@ -1,0 +1,320 @@
+{
+  "entities": {
+    "Notice": {
+      "title": "Academic Notice",
+      "description": "Public academic, admission, examination, result, and scholarship notice published on Mithilanetwork.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 200,
+          "description": "Notice headline"
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Admission",
+            "Examination",
+            "Results",
+            "Admit Cards",
+            "Scholarship",
+            "Boards",
+            "NET",
+            "Governor",
+            "General"
+          ],
+          "description": "Notice category"
+        },
+        "authority": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140,
+          "description": "Issuing university, board, or department"
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 1200,
+          "description": "Notice summary and key student instructions"
+        },
+        "importantDates": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Important dates or deadlines"
+        },
+        "affectedGroup": {
+          "type": "string",
+          "maxLength": 150,
+          "description": "Affected session, programme, or student group"
+        },
+        "sourceUrl": {
+          "type": "string",
+          "maxLength": 400,
+          "description": "Official notification URL"
+        },
+        "priority": {
+          "type": "string",
+          "enum": ["Normal", "Important", "Urgent"],
+          "description": "Urgency level"
+        },
+        "authorUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "UID of the publishing admin"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "title",
+        "category",
+        "authority",
+        "summary",
+        "priority",
+        "authorUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StudentProfile": {
+      "title": "Student Profile",
+      "description": "Private student academic profile and dashboard settings.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "university": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "programme": {
+          "type": "string",
+          "enum": ["UG", "PG", "PhD", "BSEB", "CBSE", "UGC NET"]
+        },
+        "session": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "registrationNo": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "rollNo": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "email",
+        "university",
+        "programme",
+        "session",
+        "registrationNo",
+        "rollNo",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StudentBookmark": {
+      "title": "Student Bookmark",
+      "description": "Saved notice, portal, or guide on the student's dashboard.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "itemType": {
+          "type": "string",
+          "enum": ["Notice", "Portal", "University", "Guide"]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 180
+        },
+        "subtitle": {
+          "type": "string",
+          "maxLength": 220
+        },
+        "targetRoute": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "itemType",
+        "title",
+        "subtitle",
+        "targetRoute",
+        "createdAt"
+      ]
+    },
+    "RtiDraft": {
+      "title": "RTI Draft",
+      "description": "Saved RTI Act 2005 Section 6(1) application draft generated by the student.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "applicantName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "address": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 300
+        },
+        "office": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 180
+        },
+        "questions": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 1500
+        },
+        "draftText": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 3500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "applicantName",
+        "address",
+        "office",
+        "questions",
+        "draftText",
+        "createdAt"
+      ]
+    },
+    "FeedbackTicket": {
+      "title": "Feedback & Issue Ticket",
+      "description": "Student feedback, broken link report, or correction request.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "issueType": {
+          "type": "string",
+          "enum": [
+            "Broken Link",
+            "Incorrect Information",
+            "Feature Suggestion",
+            "Academic Query",
+            "Other"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 1500
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Open", "Reviewed", "Resolved"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "name",
+        "email",
+        "issueType",
+        "message",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/notices/{noticeId}": {
+      "schema": { "$ref": "#/entities/Notice" },
+      "description": "Publicly readable education notices; only admins can publish, edit, or remove."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/StudentProfile" },
+      "description": "Private student profile isolated to the authenticated owner or admin."
+    },
+    "/users/{userId}/bookmarks/{bookmarkId}": {
+      "schema": { "$ref": "#/entities/StudentBookmark" },
+      "description": "Student's personal saved notices, portals, and guides."
+    },
+    "/users/{userId}/rtiDrafts/{draftId}": {
+      "schema": { "$ref": "#/entities/RtiDraft" },
+      "description": "Student's saved RTI Act 2005 application drafts."
+    },
+    "/feedback/{ticketId}": {
+      "schema": { "$ref": "#/entities/FeedbackTicket" },
+      "description": "User-submitted feedback and issue tickets; readable by author or admin."
+    }
+  }
+}
